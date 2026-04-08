@@ -1,0 +1,247 @@
+
+<style>
+  .auth-bg {
+    width: 100%;
+    min-height: 500px;
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--border-radius-lg);
+    background: #1a1a2e;
+    animation: gradientShift 10s ease infinite alternate;
+  }
+
+  @keyframes gradientShift {
+    0%   { background: #1a1a2e; }
+    33%  { background: #16213e; }
+    66%  { background: #1f2d3d; }
+    100% { background: #1a1f35; }
+  }
+
+  .strata-layer {
+    position: absolute;
+    left: -5%;
+    width: 110%;
+    background: rgba(255,255,255,0.03);
+    border-top: 1px solid rgba(255,255,255,0.05);
+    border-radius: 50% 50% 0 0 / 8px 8px 0 0;
+    animation: strataFloat linear infinite;
+  }
+
+  .strata-layer:nth-child(1)  { height: 18px; top: 6%;  animation-duration: 28s; background: rgba(180,100,60,0.06); border-color: rgba(180,100,60,0.15); }
+  .strata-layer:nth-child(2)  { height: 10px; top: 12%; animation-duration: 34s; background: rgba(120,80,40,0.05); border-color: rgba(255,255,255,0.04); }
+  .strata-layer:nth-child(3)  { height: 22px; top: 19%; animation-duration: 22s; background: rgba(90,130,160,0.06); border-color: rgba(90,130,160,0.12); }
+  .strata-layer:nth-child(4)  { height: 8px;  top: 26%; animation-duration: 40s; background: rgba(200,160,80,0.05); border-color: rgba(200,160,80,0.1); }
+  .strata-layer:nth-child(5)  { height: 30px; top: 33%; animation-duration: 18s; background: rgba(60,90,120,0.07); border-color: rgba(60,90,120,0.14); }
+  .strata-layer:nth-child(6)  { height: 12px; top: 43%; animation-duration: 32s; background: rgba(160,90,50,0.06); border-color: rgba(160,90,50,0.12); }
+  .strata-layer:nth-child(7)  { height: 20px; top: 52%; animation-duration: 25s; background: rgba(80,110,140,0.05); border-color: rgba(255,255,255,0.03); }
+  .strata-layer:nth-child(8)  { height: 14px; top: 61%; animation-duration: 38s; background: rgba(190,130,70,0.07); border-color: rgba(190,130,70,0.13); }
+  .strata-layer:nth-child(9)  { height: 26px; top: 70%; animation-duration: 20s; background: rgba(50,80,110,0.06); border-color: rgba(50,80,110,0.12); }
+  .strata-layer:nth-child(10) { height: 9px;  top: 80%; animation-duration: 45s; background: rgba(210,150,80,0.05); border-color: rgba(210,150,80,0.1); }
+  .strata-layer:nth-child(11) { height: 24px; top: 88%; animation-duration: 16s; background: rgba(100,140,160,0.06); border-color: rgba(100,140,160,0.12); }
+
+  @keyframes strataFloat {
+    0%   { transform: translateX(0) skewY(-0.3deg); }
+    50%  { transform: translateX(1.5%) skewY(0.2deg); }
+    100% { transform: translateX(-1%) skewY(-0.1deg); }
+  }
+
+  .depth-ticks {
+    position: absolute;
+    left: 24px;
+    top: 0;
+    bottom: 0;
+    width: 36px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    padding: 20px 0;
+  }
+
+  .depth-tick {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    opacity: 0.35;
+  }
+
+  .depth-tick span {
+    font-family: 'Courier New', monospace;
+    font-size: 9px;
+    color: rgba(180,200,220,0.8);
+    letter-spacing: 0.5px;
+  }
+
+  .depth-tick::after {
+    content: '';
+    display: block;
+    height: 1px;
+    width: 10px;
+    background: rgba(180,200,220,0.5);
+  }
+
+  .scan-line {
+    position: absolute;
+    left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, rgba(200,120,60,0.15), rgba(200,120,60,0.3), rgba(200,120,60,0.15), transparent);
+    animation: scanDown 12s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  @keyframes scanDown {
+    0%   { top: -2px; opacity: 0; }
+    5%   { opacity: 1; }
+    95%  { opacity: 0.6; }
+    100% { top: 100%; opacity: 0; }
+  }
+
+  .auth-card {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 16px;
+    padding: 36px 40px;
+    width: 340px;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    text-align: center;
+  }
+
+  .auth-icon {
+    width: 52px;
+    height: 52px;
+    background: #C1622F;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 16px;
+  }
+
+  .auth-title {
+    color: rgba(255,255,255,0.92);
+    font-size: 20px;
+    font-weight: 600;
+    margin: 0 0 4px;
+    font-family: var(--font-sans);
+  }
+
+  .auth-sub {
+    color: rgba(255,255,255,0.4);
+    font-size: 13px;
+    margin: 0 0 24px;
+    font-family: var(--font-sans);
+  }
+
+  .auth-input {
+    width: 100%;
+    box-sizing: border-box;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 10px;
+    padding: 11px 14px;
+    color: rgba(255,255,255,0.85);
+    font-size: 14px;
+    font-family: var(--font-sans);
+    margin-bottom: 12px;
+    outline: none;
+  }
+
+  .auth-input::placeholder { color: rgba(255,255,255,0.25); }
+
+  .auth-btn {
+    width: 100%;
+    background: #C1622F;
+    border: none;
+    border-radius: 10px;
+    padding: 12px;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 500;
+    font-family: var(--font-sans);
+    cursor: pointer;
+    margin-top: 4px;
+    letter-spacing: 0.2px;
+  }
+
+  .auth-footer {
+    margin-top: 18px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.3);
+    font-family: var(--font-sans);
+  }
+
+  .auth-footer a { color: #C1622F; text-decoration: none; }
+
+  .logo-label {
+    position: absolute;
+    top: 18px;
+    left: 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .logo-label span {
+    color: rgba(255,255,255,0.7);
+    font-size: 13px;
+    font-weight: 500;
+    font-family: var(--font-sans);
+    letter-spacing: 0.3px;
+  }
+</style>
+
+<div class="auth-bg">
+  <div class="strata-layer"></div>
+  <div class="strata-layer"></div>
+  <div class="strata-layer"></div>
+  <div class="strata-layer"></div>
+  <div class="strata-layer"></div>
+  <div class="strata-layer"></div>
+  <div class="strata-layer"></div>
+  <div class="strata-layer"></div>
+  <div class="strata-layer"></div>
+  <div class="strata-layer"></div>
+  <div class="strata-layer"></div>
+
+  <div class="scan-line"></div>
+
+  <div class="depth-ticks">
+    <div class="depth-tick"><span>1200</span></div>
+    <div class="depth-tick"><span>1450</span></div>
+    <div class="depth-tick"><span>1680</span></div>
+    <div class="depth-tick"><span>1920</span></div>
+    <div class="depth-tick"><span>2150</span></div>
+    <div class="depth-tick"><span>2380</span></div>
+    <div class="depth-tick"><span>2610</span></div>
+  </div>
+
+  <div class="logo-label">
+    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+      <rect width="20" height="20" rx="6" fill="#C1622F"/>
+      <rect x="4" y="13" width="3" height="4" rx="0.5" fill="white" opacity="0.9"/>
+      <rect x="8.5" y="9" width="3" height="8" rx="0.5" fill="white" opacity="0.9"/>
+      <rect x="13" y="5" width="3" height="12" rx="0.5" fill="white" opacity="0.9"/>
+    </svg>
+    <span>Well-Log Analysis</span>
+  </div>
+
+  <div class="auth-card">
+    <div class="auth-icon">
+      <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
+        <rect x="3" y="18" width="4" height="6" rx="0.5" fill="white" opacity="0.9"/>
+        <rect x="11" y="12" width="4" height="12" rx="0.5" fill="white" opacity="0.9"/>
+        <rect x="19" y="6" width="4" height="18" rx="0.5" fill="white" opacity="0.9"/>
+      </svg>
+    </div>
+    <p class="auth-title">Well-Log Analysis</p>
+    <p class="auth-sub">Sign in to your account</p>
+    <input class="auth-input" type="text" placeholder="you@example.com" />
+    <input class="auth-input" type="password" placeholder="••••••••" />
+    <button class="auth-btn">Sign In</button>
+    <p class="auth-footer">No account? <a href="#">Create one</a></p>
+  </div>
+</div>

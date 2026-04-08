@@ -1,0 +1,34 @@
+# Python Backend Requirements
+fastapi
+uvicorn[standard]
+python-multipart
+pydantic[email]
+pydantic-settings
+
+# Database
+sqlalchemy
+psycopg2-binary
+alembic
+# AWS S3
+boto3
+
+# LAS file parsing
+lasio
+
+# Data analysis
+numpy
+pandas
+scipy
+
+# AI providers
+anthropic
+openai
+google-generativeai
+
+# Auth
+python-jose[cryptography]
+passlib[bcrypt]
+
+# Utilities
+python-dotenv
+httpx
